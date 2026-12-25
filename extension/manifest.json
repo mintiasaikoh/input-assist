@@ -1,12 +1,53 @@
 {
   "manifest_version": 3,
-  "name": "入力補助（1欄テスト版）",
-  "version": "0.1.1",
-  "description": "サイドパネルから、欄名を指定して1欄だけ入力する動作確認版。提出ボタンは押しません。",
-  "minimum_chrome_version": "116",
-  "permissions": ["sidePanel", "debugger"],
-  "host_permissions": ["https://*.ariba.com/*"],
-  "background": { "service_worker": "background.js" },
-  "side_panel": { "default_path": "panel.html" },
-  "action": { "default_title": "入力補助を開く" }
+  "name": "ミニガイド（自動入力つき）",
+  "version": "1.5.0",
+  "description": "CSVを渡すと、画面の欄に順番に入力する自作ツール。DOMは書き換えず、文字入力はブラウザにさせます。提出は人が押します。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "debugger"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "ミニガイドを開く／閉じる（Alt+Shift+G）",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-guide": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "ミニガイドを開く／閉じる"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.ariba.com/*"
+      ],
+      "js": [
+        "core.js",
+        "monitor.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "practice.html",
+  "minimum_chrome_version": "116"
 }

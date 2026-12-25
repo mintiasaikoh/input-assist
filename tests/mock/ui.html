@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><style>body{font:14px Verdana,sans-serif;color:#223;margin:20px}#pop{position:absolute;z-index:50;background:#fff;border:1px solid #888;width:500px;height:260px;left:330px;top:60px}button.k{background:rgb(120,30,90);color:#fff;border-radius:2px;border:0}
+#big{position:absolute;z-index:9;left:0;top:0;background:#eee}#top{width:560px;height:300px;margin:40px 0 0 40px;border:1px solid}</style>
+<button class=k id=ok1>検索</button><button class=k id=ok2>保存</button>
+<p><x-label for=f1>契約名：</x-label><x-input id=f1></x-input></p><p><x-label for=f2>金額：</x-label><x-input id=f2></x-input></p><p><x-button id=sb>提出</x-button></p>
+<input id=plain aria-label=備考 list=h>
+<div popover=manual id=top><label for=in2>品名</label><input id=in2></div>
+<script>window.S=0;window.X=[];window.F=0;
+class I extends HTMLElement{constructor(){super();this.attachShadow({mode:'open'}).innerHTML='<div><input></div>'}}
+class B extends HTMLElement{constructor(){super();this.attachShadow({mode:'open'}).innerHTML='<button><slot></slot></button>';this.addEventListener('click',()=>S++)}}
+customElements.define('x-input',I);customElements.define('x-button',B);
+const h=n=>n.nodeName=='MINIWALK-HOST';const o=new MutationObserver(m=>m.forEach(x=>{if(h(x.target)||[...x.addedNodes,...x.removedNodes].some(h)||[...x.addedNodes,...x.removedNodes].some(n=>['pop','big'].includes(n.id))||x.target.id=='top')return;X.push(x.type+x.target.nodeName)}));
+addEventListener('load',()=>{for(const r of [document,f1.shadowRoot,f2.shadowRoot,sb.shadowRoot])o.observe(r,{subtree:true,childList:true,attributes:true,characterData:true})});
+for(const t of ['input','change','click','focusin','keydown'])document.addEventListener(t,e=>{if(!e.isTrusted)F++},true);
+function mk(id){const d=document.createElement('div');d.id=id;if(id=='big'){d.style.width=innerWidth*.99+'px';d.style.height=innerHeight*.85+'px'}d.innerHTML='<a href="#" onclick="window.HIT=1;return false" style="display:block;width:100%;height:100%">候補</a>';document.body.append(d)}
+</script>

@@ -2,43 +2,139 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>入力テスト用ページ（本物の業務画面ではありません）</title>
+<title>ミニガイド：使い方と練習</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body { font: 14px/1.6 "Yu Gothic UI", Meiryo, sans-serif; margin: 0; color: #1d2733; background: #f4f6f8; }
-  header { background: #33475b; color: #fff; padding: 10px 24px; font-size: 16px; }
-  main { padding: 20px 24px; max-width: 900px; }
-  section { background: #fff; border: 1px solid #d5dbe1; border-radius: 6px; padding: 14px 18px; margin-bottom: 16px; }
-  h2 { font-size: 15px; margin: 0 0 8px; }
-  td, th { padding: 5px 8px; text-align: left; vertical-align: top; }
-  input, textarea { font: inherit; padding: 4px 6px; width: 240px; box-sizing: border-box; }
-  .lines input { width: 130px; }
-  button { font: inherit; padding: 5px 14px; }
-  .busy { color: #9a5b00; }
-  #check td:last-child { font-weight: 600; }
-  .bad { color: #b3261e; }
-  #modal { position: fixed; inset: 0; background: #0006; }
-  #modal div { background: #fff; width: 320px; margin: 160px auto; padding: 20px; border-radius: 6px; }
+  :root { --blue:#0a6ed1; --ink:#1f2328; --sub:#57606a; --line:#d0d7de; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Meiryo UI","Yu Gothic UI","Segoe UI",sans-serif; color:var(--ink); background:#f6f8fa; line-height:1.7; }
+  main { max-width: 920px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: 22px; margin: 0 0 4px; display:flex; align-items:center; gap:10px; }
+  h1 img { width:32px; height:32px; }
+  h2 { font-size: 17px; margin: 30px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 20px; }
+  ol, ul { padding-left: 1.4em; margin: 6px 0; }
+  li { margin: 3px 0; }
+  kbd { background:#eaeef2; border:1px solid #c5ccd3; border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:12px; }
+  .muted { color: var(--sub); font-size: 13px; }
+  button.start { font-size:14px; padding:8px 16px; border-radius:6px; border:1px solid var(--blue); background:var(--blue); color:#fff; cursor:pointer; }
+  table.mon { border-collapse:collapse; width:100%; margin-top:10px; font-size:14px; }
+  table.mon td { border-bottom:1px solid var(--line); padding:6px 8px; }
+  table.mon td.n { text-align:right; font-weight:bold; white-space:nowrap; }
+  table.mon td.ng { color:#c62828; }
+  code { background:#eaeef2; border-radius:4px; padding:0 4px; font-size:12.5px; }
+  /* 練習用：業務システム風の画面 */
+  .ab { background:#fff; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .ab-top { background:#354a5f; color:#fff; display:flex; gap:18px; align-items:center; padding:8px 14px; font-size:14px; }
+  .ab-top b { font-size:15px; margin-right:12px; }
+  .ab-top a { color:#dfe7ef; text-decoration:none; }
+  .ab-body { padding:16px 18px; }
+  .ab-title { font-size:17px; font-weight:bold; margin:0 0 12px; }
+  .ab table.form { border-collapse: collapse; width:100%; max-width:620px; }
+  .ab table.form td { padding:6px 8px; vertical-align:top; font-size:14px; }
+  .ab table.form td.lb { width:130px; color:#32363a; text-align:right; padding-top:9px; }
+  .ab input[type=text], .ab input[type=date], .ab select, .ab textarea { font-size:14px; padding:5px 7px; border:1px solid #89919a; border-radius:3px; width:100%; max-width:380px; font-family:inherit; }
+  .ab textarea { height:60px; }
+  .ab .btns { margin-top:14px; display:flex; gap:8px; }
+  .ab .w-btn { display:inline-block; font-size:14px; padding:6px 16px; border-radius:4px; border:1px solid #0a6ed1; color:#0a6ed1; background:#fff; cursor:pointer; text-decoration:none; }
+  .ab .w-btn.pri { background:#0a6ed1; color:#fff; }
+  .ab table.items { border-collapse:collapse; margin-top:10px; width:100%; max-width:620px; font-size:13px; }
+  .ab table.items th, .ab table.items td { border:1px solid #d9dde1; padding:4px 8px; text-align:left; }
+  .ab table.items th { background:#f2f4f6; }
+  .ab iframe { width:100%; max-width:620px; height:92px; border:1px solid #d9dde1; border-radius:4px; margin-top:14px; }
+  .ab .done { color:#1a7f37; font-weight:bold; }
+  .ab-body { position: relative; }
+  .ab .inl { display:flex; gap:8px; align-items:center; max-width:460px; }
+  .ab .w-btn.sm { padding:4px 10px; font-size:13px; white-space:nowrap; }
+  .ab td.rel { position: relative; }
+  .ab .chooser { display:flex; justify-content:space-between; align-items:center; max-width:380px; border:1px solid #89919a; border-radius:3px; padding:5px 8px; font-size:14px; cursor:pointer; background:#fff; }
+  .ab .chooser .arrow { color:#0a6ed1; }
+  .ab .list { position:absolute; left:8px; top:38px; width:380px; background:#fff; border:1px solid #89919a; border-radius:3px; box-shadow:0 6px 16px rgba(0,0,0,.18); z-index:5; }
+  .ab .opt { padding:6px 10px; font-size:14px; cursor:pointer; }
+  .ab .opt:hover { background:#eef5fc; }
+  .ab .saved { color:#1a7f37; font-size:13px; margin:8px 0 0; }
+  .ab .radios { display:flex; gap:18px; padding-top:4px; }
+  .ab .fields { max-width:620px; margin-top:6px; }
+  .ab .field { display:flex; align-items:center; gap:16px; padding:6px 8px; }
+  .ab .fl { width:130px; text-align:right; font-size:14px; color:#32363a; }
+  .ab .fv { flex:1; }
+  .ab .fv .list { top:34px; left:0; }
+  .ab .rb { display:flex; align-items:center; gap:6px; font-size:14px; cursor:pointer; }
+  .ab .rb .dot { width:14px; height:14px; border-radius:50%; border:1px solid #89919a; display:inline-block; }
+  .ab .rb.on .dot { border:4px solid #0a6ed1; }
+  .ab .mb { position:absolute; inset:0; background:rgba(0,0,0,.35); z-index:10; }
+  .ab .modal { position:absolute; left:50%; top:60px; transform:translateX(-50%); width:320px; background:#fff; border-radius:6px; box-shadow:0 10px 30px rgba(0,0,0,.3); padding:14px 16px; z-index:11; }
+  .ab .modal .mt { font-weight:bold; margin-bottom:8px; }
+  .ab .modal .mi { display:block; padding:4px 0; font-size:14px; cursor:pointer; }
+  .ab .busy { position:absolute; right:14px; top:12px; background:#354a5f; color:#fff; font-size:12px; padding:3px 10px; border-radius:10px; }
+
 </style>
 </head>
 <body>
-<header>入力テスト用ページ（本物の業務画面ではありません）</header>
 <main>
-  <section>
-    <h2>テスト結果（このページが自分で数えています）</h2>
-    <table id="check">
-      <tr><td>提出ボタンが押された回数</td><td id="c-submit">0</td></tr>
-      <tr><td>外からのDOM書き換え</td><td id="c-dom">0</td></tr>
-      <tr><td>偽装されたイベント</td><td id="c-fake">0</td></tr>
-      <tr><td>画面の描き直し</td><td id="c-draw">0</td></tr>
-    </table>
-  </section>
-  <section id="form"></section>
-  <section>
-    <button id="submit">提出（テスト用）</button>
-    <button id="popup">ポップアップを出す</button>
-    <span id="state" role="status"></span>
-  </section>
+  <h1><img src="icons/icon128.png" alt="">ミニガイド（拡張機能版）</h1>
+  <p class="muted">バージョン 1.5.0 ／ 対象の画面に手順ガイド（枠と吹き出し）を重ねます。画面を読むだけで、対象システムへの通信や書き換えはしません。</p>
+
+  <h2>使い方</h2>
+  <div class="card">
+    <ol>
+      <li>対象の画面で、ツールバーのミニガイドのアイコンを押す（または <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>）→ 右下にパネルが出ます。もう一度押すと閉じます</li>
+      <li>ガイドの作り方・再生のしかたはブックマークレット版と同じです（「＋ 要素を選んで追加」で画面の部品をクリック）</li>
+      <li><b>画面が切り替わっても、再生中のガイドは自動で続きが出ます</b>（クリックし直す必要はありません）</li>
+      <li>ガイドは拡張機能の中に保存され、対象システムのどの画面・どのタブからでも同じものが使えます。ブックマークレット版で作ったガイドは、最初に開いたときに自動で引き継ぎます</li>
+      <li>対象の画面（<code>*.ariba.com</code>）では自動で待機します。それ以外のページでも、アイコンを押せばそのページで使えます</li>
+    </ol>
+    <p class="muted">ツールバーにアイコンが見えないときは、パズルのピースの形のボタン（拡張機能）から「ミニガイド」の横の目のマークを押して表示してください。ショートカットは <code>edge://extensions/shortcuts</code> で変えられます。</p>
+  </div>
+
+  <h2>CSVから自動で入力（1.5.0で追加）</h2>
+  <div class="card">
+    <ol>
+      <li>入力したい画面でパネルを開き、「CSVから入力」→「CSVを選ぶ」</li>
+      <li>値を元の書類と見比べて「全部入力」を押す。欄に順番に入ります</li>
+      <li>最後に全部の欄を読み直した結果が出ます。提出は自分で押します</li>
+    </ol>
+    <p class="muted">欄名が分からないときは「ひな形CSVを保存」を使ってください。入力中だけ、ブラウザの上にデバッグの帯が出ます。</p>
+  </div>
+
+  <h2>値を貼って入力（1.3.0で追加）</h2>
+  <div class="card">
+    <ol>
+      <li>入力したい画面でパネルを開き、「値を貼って入力」→「AIへの指示をコピー」を押す（その画面の欄名が入った指示文ができます）</li>
+      <li>AIに指示を貼り、契約書を添付する。出てきた結果をパネルに貼って「読み取る」</li>
+      <li>値を契約書と見比べて「入力を始める」</li>
+      <li>枠の付いた欄をクリックして <kbd>Ctrl</kbd>+<kbd>V</kbd>。<kbd>Tab</kbd> で次の欄に移ると、次の値がもうコピーされています</li>
+      <li>最後に全部の欄を読み直して確認します。提出は自分で押します</li>
+    </ol>
+    <p class="muted">画面の値を書き換えたり、欄やボタンを代わりに押したりはしません。貼った値はブラウザのメモリにだけ置き、終了するかブラウザを閉じると消えます。クリップボードには最後にコピーした値が残ります。</p>
+  </div>
+
+  <h2>監視モード（診断用）</h2>
+  <div class="card">
+    <p style="margin-top:0">オンにすると、対象の画面を開くたびに自動で監視します。対象システムのスクリプトが「<code>body</code> の末尾」や「<code>html</code> 直下」に置いたおとりの要素の中に要素を入れるかを数えます。記録するのはタグ名・クラス名・回数・ページのパスだけで、画面の文字や入力値は記録しません。監視中は、対象の画面の左下に小さな表示が出ます。</p>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:bold"><input type="checkbox" id="mon-on"> 対象の画面で監視を動かす</label>
+    <table class="mon" id="mon-table"></table>
+    <p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="start" id="mon-refresh" style="background:#fff;color:#0a6ed1">結果を読み直す</button>
+      <button class="start" id="mon-save">テキストで保存</button>
+      <button class="start" id="mon-copy" style="background:#fff;color:#0a6ed1">結果をコピー</button>
+      <button class="start" id="mon-clear" style="background:#fff;color:#c62828;border-color:#c62828">結果を消す</button>
+      <span class="muted" id="mon-msg"></span>
+    </p>
+  </div>
+
+  <h2>練習（業務システム風の画面）</h2>
+  <p><button class="start" id="start">この練習画面でミニガイドを起動</button> <button class="start" id="mon-try" style="background:#fff;color:#0a6ed1">この練習画面で監視を試す</button></p>
+  <p> <span class="muted">アイコンや <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> でも開けます。ここで作ったガイドは練習用で、対象システムのガイドとは別に保存されます。</span></p>
+  <div class="ab">
+    <div class="ab-top"><b>購買システム（練習用）</b><a href="#">ホーム</a><a href="#">作成</a><a href="#">管理</a></div>
+    <div class="ab-body" id="app"></div>
+  </div>
+
 </main>
+<script src="core.js"></script>
+<script src="monitor.js"></script>
 <script src="practice.js"></script>
+<script src="practice-boot.js"></script>
 </body>
 </html>

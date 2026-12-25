@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>入力テスト用ページ（本物の業務画面ではありません）</title>
+<style>
+  body { font: 14px/1.6 "Yu Gothic UI", Meiryo, sans-serif; margin: 0; color: #1d2733; background: #f4f6f8; }
+  header { background: #33475b; color: #fff; padding: 10px 24px; font-size: 16px; }
+  main { padding: 20px 24px; max-width: 900px; }
+  section { background: #fff; border: 1px solid #d5dbe1; border-radius: 6px; padding: 14px 18px; margin-bottom: 16px; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  td, th { padding: 5px 8px; text-align: left; vertical-align: top; }
+  input, textarea { font: inherit; padding: 4px 6px; width: 240px; box-sizing: border-box; }
+  .lines input { width: 130px; }
+  button { font: inherit; padding: 5px 14px; }
+  .busy { color: #9a5b00; }
+  #check td:last-child { font-weight: 600; }
+  .bad { color: #b3261e; }
+  #modal { position: fixed; inset: 0; background: #0006; }
+  #modal div { background: #fff; width: 320px; margin: 160px auto; padding: 20px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>入力テスト用ページ（本物の業務画面ではありません）</header>
+<main>
+  <section>
+    <h2>テスト結果（このページが自分で数えています）</h2>
+    <table id="check">
+      <tr><td>提出ボタンが押された回数</td><td id="c-submit">0</td></tr>
+      <tr><td>外からのDOM書き換え</td><td id="c-dom">0</td></tr>
+      <tr><td>偽装されたイベント</td><td id="c-fake">0</td></tr>
+      <tr><td>画面の描き直し</td><td id="c-draw">0</td></tr>
+    </table>
+  </section>
+  <section id="form"></section>
+  <section>
+    <button id="submit">提出（テスト用）</button>
+    <button id="popup">ポップアップを出す</button>
+    <span id="state" role="status"></span>
+  </section>
+</main>
+<script src="practice.js"></script>
+</body>
+</html>
