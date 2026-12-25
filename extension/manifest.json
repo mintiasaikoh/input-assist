@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "入力補助（1欄テスト版）",
+  "version": "0.1.1",
+  "description": "サイドパネルから、欄名を指定して1欄だけ入力する動作確認版。提出ボタンは押しません。",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "debugger"],
+  "host_permissions": ["https://*.ariba.com/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "入力補助を開く" }
+}
